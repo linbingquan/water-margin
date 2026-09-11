@@ -17,6 +17,7 @@ const textureLoader = new TextureLoader()
 const renderer = new WebGPURenderer({ antialias: true, alpha: true})
 renderer.setPixelRatio(window.devicePixelRatio)
 renderer.setSize(WIDTH, HEIGHT)
+await renderer.init()
 container.appendChild(renderer.domElement)
 
 const aspect = WIDTH / HEIGHT
