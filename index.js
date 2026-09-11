@@ -1,5 +1,5 @@
 import { OrbitControls } from "three/addons/controls/OrbitControls.js"
-import { AmbientLight, Box3, ExtrudeGeometry, Mesh, MeshStandardMaterial, PerspectiveCamera, Scene, Shape, SRGBColorSpace, TextureLoader, Vector3, WebGPURenderer } from "three/webgpu"
+import { AmbientLight, Box3, ExtrudeGeometry, Mesh, MeshStandardNodeMaterial, PerspectiveCamera, Scene, Shape, SRGBColorSpace, TextureLoader, Vector3, WebGPURenderer } from "three/webgpu"
 
 const reg = /Android|webOS|iPhone|iPod|BlackBerry/i
 const isMobile = reg.test(navigator.userAgent)
@@ -72,20 +72,20 @@ geometry.addGroup(0, 294, 0)
 geometry.addGroup(294, 294, 1)
 geometry.addGroup(588, 600, 2)
 
-const defaultMaterial = new MeshStandardMaterial()
+const defaultMaterial = new MeshStandardNodeMaterial()
 
 const url = `./imgs/1.jpg`
 const texture = await textureLoader.loadAsync(url, () => render())
 texture.colorSpace = SRGBColorSpace
 const topTexture = texture.clone()
 
-const bottom = new MeshStandardMaterial({ map: texture })
+const bottom = new MeshStandardNodeMaterial({ map: texture })
 // bottom.map.wrapS = bottom.map.wrapT = RepeatWrapping
 bottom.map.repeat.set(- 0.461, 0.627)
 bottom.map.offset.set(0.515, -0.187)
 bottom.map.center.set(0.315, 0.579)
 
-const top = new MeshStandardMaterial({ map: topTexture })
+const top = new MeshStandardNodeMaterial({ map: topTexture })
 top.map.repeat.set(0.460, 0.628)
 top.map.offset.set(0.026, 0.029)
 
