@@ -9,17 +9,17 @@ app.classList.add(isMobile ? "mobile" : "pc")
 const container = document.querySelector(".container")
 
 const { innerWidth, innerHeight } = window
-const width = isMobile ? innerWidth : innerWidth / 2
-const height = isMobile ? innerHeight / 2 : innerHeight
+const WIDTH = isMobile ? innerWidth : innerWidth / 2
+const HEIGHT = isMobile ? innerHeight / 2 : innerHeight
 
 const textureLoader = new TextureLoader()
 
 const renderer = new WebGPURenderer({ antialias: true, alpha: true})
 renderer.setPixelRatio(window.devicePixelRatio)
-renderer.setSize(width, height)
+renderer.setSize(WIDTH, HEIGHT)
 container.appendChild(renderer.domElement)
 
-const aspect = width / height
+const aspect = WIDTH / HEIGHT
 const camera = new PerspectiveCamera(50, aspect)
 camera.position.set(0, 0, 3)
 camera.lookAt(0, 0, 0)
@@ -106,9 +106,9 @@ window.addEventListener("resize", resize)
 
 function resize() {
     const { innerWidth, innerHeight } = window
-    const width = isMobile ? innerWidth : innerWidth / 2
-    const height = isMobile ? innerHeight / 2 : innerHeight
-    renderBySize({ width, height })
+    const WIDTH = isMobile ? innerWidth : innerWidth / 2
+    const HEIGHT = isMobile ? innerHeight / 2 : innerHeight
+    renderBySize({ width: WIDTH, height: HEIGHT })
 }
 
 function renderBySize(options = {}) {
