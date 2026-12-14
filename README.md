@@ -1,114 +1,58 @@
-# 水浒英雄传 - 小浣熊水浒卡 ( Water Margin )
+# 水浒英雄传 - 小浣熊水浒卡 ( Water Margin Heroes · 3D Card Viewer )
 
-[https://linbingquan.github.io/water-margin/](https://linbingquan.github.io/water-margin/)
+Live demo: <https://linbingquan.github.io/water-margin/>
 
-<div>
-<img src="./imgs/1.jpg" style="width:400px" />
-<img src="./imgs/2.jpg" style="width:400px" />
-<img src="./imgs/3.jpg" style="width:400px" />
-<img src="./imgs/4.jpg" style="width:400px" />
-<img src="./imgs/5.jpg" style="width:400px" />
-<img src="./imgs/6.jpg" style="width:400px" />
-<img src="./imgs/7.jpg" style="width:400px" />
-<img src="./imgs/8.jpg" style="width:400px" />
-<img src="./imgs/9.jpg" style="width:400px" />
-<img src="./imgs/10.jpg" style="width:400px" />
-<img src="./imgs/11.jpg" style="width:400px" />
-<img src="./imgs/12.jpg" style="width:400px" />
-<img src="./imgs/13.jpg" style="width:400px" />
-<img src="./imgs/14.jpg" style="width:400px" />
-<img src="./imgs/15.jpg" style="width:400px" />
-<img src="./imgs/16.jpg" style="width:400px" />
-<img src="./imgs/17.jpg" style="width:400px" />
-<img src="./imgs/18.jpg" style="width:400px" />
-<img src="./imgs/19.jpg" style="width:400px" />
-<img src="./imgs/20.jpg" style="width:400px" />
-<img src="./imgs/21.jpg" style="width:400px" />
-<img src="./imgs/22.jpg" style="width:400px" />
-<img src="./imgs/23.jpg" style="width:400px" />
-<img src="./imgs/24.jpg" style="width:400px" />
-<img src="./imgs/25.jpg" style="width:400px" />
-<img src="./imgs/26.jpg" style="width:400px" />
-<img src="./imgs/27.jpg" style="width:400px" />
-<img src="./imgs/28.jpg" style="width:400px" />
-<img src="./imgs/29.jpg" style="width:400px" />
-<img src="./imgs/30.jpg" style="width:400px" />
-<img src="./imgs/31.jpg" style="width:400px" />
-<img src="./imgs/32.jpg" style="width:400px" />
-<img src="./imgs/33.jpg" style="width:400px" />
-<img src="./imgs/34.jpg" style="width:400px" />
-<img src="./imgs/35.jpg" style="width:400px" />
-<img src="./imgs/36.jpg" style="width:400px" />
-<img src="./imgs/37.jpg" style="width:400px" />
-<img src="./imgs/38.jpg" style="width:400px" />
-<img src="./imgs/39.jpg" style="width:400px" />
-<img src="./imgs/40.jpg" style="width:400px" />
-<img src="./imgs/41.jpg" style="width:400px" />
-<img src="./imgs/42.jpg" style="width:400px" />
-<img src="./imgs/43.jpg" style="width:400px" />
-<img src="./imgs/44.jpg" style="width:400px" />
-<img src="./imgs/45.jpg" style="width:400px" />
-<img src="./imgs/46.jpg" style="width:400px" />
-<img src="./imgs/47.jpg" style="width:400px" />
-<img src="./imgs/48.jpg" style="width:400px" />
-<img src="./imgs/49.jpg" style="width:400px" />
-<img src="./imgs/50.jpg" style="width:400px" />
-<img src="./imgs/51.jpg" style="width:400px" />
-<img src="./imgs/52.jpg" style="width:400px" />
-<img src="./imgs/53.jpg" style="width:400px" />
-<img src="./imgs/54.jpg" style="width:400px" />
-<img src="./imgs/55.jpg" style="width:400px" />
-<img src="./imgs/56.jpg" style="width:400px" />
-<img src="./imgs/57.jpg" style="width:400px" />
-<img src="./imgs/58.jpg" style="width:400px" />
-<img src="./imgs/59.jpg" style="width:400px" />
-<img src="./imgs/60.jpg" style="width:400px" />
-<img src="./imgs/61.jpg" style="width:400px" />
-<img src="./imgs/62.jpg" style="width:400px" />
-<img src="./imgs/63.jpg" style="width:400px" />
-<img src="./imgs/64.jpg" style="width:400px" />
-<img src="./imgs/65.jpg" style="width:400px" />
-<img src="./imgs/66.jpg" style="width:400px" />
-<img src="./imgs/67.jpg" style="width:400px" />
-<img src="./imgs/68.jpg" style="width:400px" />
-<img src="./imgs/69.jpg" style="width:400px" />
-<img src="./imgs/70.jpg" style="width:400px" />
-<img src="./imgs/71.jpg" style="width:400px" />
-<img src="./imgs/72.jpg" style="width:400px" />
-<img src="./imgs/73.jpg" style="width:400px" />
-<img src="./imgs/74.jpg" style="width:400px" />
-<img src="./imgs/75.jpg" style="width:400px" />
-<img src="./imgs/76.jpg" style="width:400px" />
-<img src="./imgs/77.jpg" style="width:400px" />
-<img src="./imgs/78.jpg" style="width:400px" />
-<img src="./imgs/79.jpg" style="width:400px" />
-<img src="./imgs/80.jpg" style="width:400px" />
-<img src="./imgs/81.jpg" style="width:400px" />
-<img src="./imgs/82.jpg" style="width:400px" />
-<img src="./imgs/83.jpg" style="width:400px" />
-<img src="./imgs/84.jpg" style="width:400px" />
-<img src="./imgs/85.jpg" style="width:400px" />
-<img src="./imgs/86.jpg" style="width:400px" />
-<img src="./imgs/87.jpg" style="width:400px" />
-<img src="./imgs/88.jpg" style="width:400px" />
-<img src="./imgs/89.jpg" style="width:400px" />
-<img src="./imgs/90.jpg" style="width:400px" />
-<img src="./imgs/91.jpg" style="width:400px" />
-<img src="./imgs/92.jpg" style="width:400px" />
-<img src="./imgs/93.jpg" style="width:400px" />
-<img src="./imgs/94.jpg" style="width:400px" />
-<img src="./imgs/95.jpg" style="width:400px" />
-<img src="./imgs/96.jpg" style="width:400px" />
-<img src="./imgs/97.jpg" style="width:400px" />
-<img src="./imgs/98.jpg" style="width:400px" />
-<img src="./imgs/99.jpg" style="width:400px" />
-<img src="./imgs/100.jpg" style="width:400px" />
-<img src="./imgs/101.jpg" style="width:400px" />
-<img src="./imgs/102.jpg" style="width:400px" />
-<img src="./imgs/103.jpg" style="width:400px" />
-<img src="./imgs/104.jpg" style="width:400px" />
-<img src="./imgs/105.jpg" style="width:400px" />
-<img src="./imgs/106.jpg" style="width:400px" />
-<img src="./imgs/107.jpg" style="width:400px" />
-<img src="./imgs/108.jpg" style="width:400px" />
-</div>
+<img src="./screenshot.webp" alt="Water Margin Heroes 3D card viewer screenshot" />
+
+All 108 "Little Raccoon" Water Margin trading cards rendered as rotatable 3D
+cards with three.js — flip them to inspect the backs and take WYSIWYG screenshots.
+
+## Features
+
+- **3D cards** with clearcoat sheen, thickness and bevels; drag to rotate, scroll to zoom
+- **Flip transitions** when switching cards
+- **WYSIWYG screenshot**: one-click PNG of the live view at window size × devicePixelRatio (transparent background)
+- **Zero build, zero dependencies**: plain ES modules, deploys to GitHub Pages as-is
+- **Responsive & keyboard accessible**: list supports arrow keys / Home / End, toolbar is Tab-focusable
+
+## Quick start
+
+No build step and no npm dependencies. ES modules can't be loaded over
+`file://`, so serve the folder with any static server, e.g.:
+
+```bash
+python3 -m http.server 5173
+```
+
+Then open <http://localhost:5173>.
+
+## How it works
+
+- **Normalized scans, shared geometry.** Each scan in `imgs/` pairs a card
+  face and back on a fixed 950×705 canvas, so every card shares one set of
+  geometry constants (`CARD_LAYOUT` in `src/config.js`). 3D textures and list
+  thumbnails are both cropped from the source at runtime — no magic
+  repeat/offset/center numbers. Scans are committed as JPEG — the single
+  source of truth; the Pages build emits WebP next to them behind a per-face
+  SSIM / colour-drift quality gate (`scripts/compress-imgs.mjs --emit`, with
+  `--check` guarding the deployed size), and the site ships WebP only.
+  Fresh clones fall back to the JPEG sources automatically (runtime HEAD
+  probe, same as for `thumbs/`). `imgs/109–114.jpg` are legacy 573×420
+  scans, unused at runtime, kept as-is.
+- **Geometry grouped by face normals.** The card is built with
+  `ExtrudeGeometry`, then regrouped by triangle normal (front / back / edges)
+  with UVs normalized to `[0,1]`, so changing bevels or corner segments never
+  misaligns the textures.
+- **Bounded texture memory.** Old textures are released on card switch; an LRU
+  cache keeps at most 8 cards, avoiding hundreds of MB of VRAM after
+  browsing all 108.
+- **Lighting calibrated to "diffuse ≈ 1".** Card-face means stay within 5% of
+  the printed scans. Deliberately **no environment map**: `RoomEnvironment`
+  adds a uniform white specular sheen on the clearcoat that lifts G/B by 50%+
+  and washes the image out.
+- **WebGPU with WebGL2 fallback** (`WebGPURenderer`); verified in Chromium.
+
+## License
+
+Card artwork belongs to its original authors; this project is for showcase
+purposes only.

@@ -1,0 +1,14 @@
+{
+  "name": "water-margin",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "thumbs": "node scripts/make-thumbs.mjs",
+    "build:dist": "node scripts/build-dist.mjs"
+  },
+  "description": "水浒英雄传 · 小浣熊水浒卡 3D 展示",
+  "type": "module",
+  "devDependencies": {
+    "sharp": "^0.35.6"
+  }
+}
