@@ -2,6 +2,7 @@
   "name": "water-margin",
   "version": "0.3.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "thumbs": "node scripts/make-thumbs.mjs",
     "build:dist": "node scripts/build-dist.mjs"
