@@ -26,9 +26,10 @@
  */
 
 import { spawn } from 'node:child_process'
-import { cp, mkdir, readdir, rm, stat } from 'node:fs/promises'
+import { cp, mkdir, readFile, readdir, rm, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { CARD_LAYOUT } from '../index.js'
 
 const root = fileURLToPath(new URL('..', import.meta.url))
 const dist = path.join(root, 'dist')
@@ -58,6 +59,18 @@ async function dirSize(dir) {
   return total
 }
 
+/** CSS must crop to the same face rect as the app (single source of truth). */
+async function checkCssAspect() {
+  const css = await readFile(path.join(root, 'style.css'), 'utf8')
+  const m = css.match(/aspect-ratio:\s*(\d+)\s*\/\s*(\d+)/)
+  const { w, h } = CARD_LAYOUT.front
+  if (!m || Number(m[1]) !== w || Number(m[2]) !== h) {
+    throw new Error(
+      `style.css aspect-ratio ${m ? `${m[1]}/${m[2]}` : '(missing)'} ≠ CARD_LAYOUT.front ${w}/${h}`,
+    )
+  }
+}
+
 async function main() {
   // —— 1–4: generate + gate (--assemble-only skips these for quick local iteration) ——
   if (!assembleOnly) {
@@ -76,6 +89,7 @@ async function main() {
   }
 
   // —— 5: assemble dist/ ——
+  await checkCssAspect()
   // This copy list is the single source of truth for what ships. To ship a new
   // asset, add it here (and only here). Sources never ship: imgs/*.jpg stays in
   // the repo, and assets/mascot/mascot.png is local-only (gitignored) — dist
@@ -84,7 +98,7 @@ async function main() {
   await mkdir(path.join(dist, 'imgs'), { recursive: true })
   await mkdir(path.join(dist, 'assets', 'mascot'), { recursive: true })
 
-  for (const file of ['index.html', 'index.js', 'style.css']) {
+  for (const file of ['index.html', 'index.js', 'style.css', 'screenshot.webp']) {
     await cp(path.join(root, file), path.join(dist, file))
   }
   for (const dir of ['thumbs', 'fonts']) {

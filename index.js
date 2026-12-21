@@ -1,6 +1,15 @@
 /**
  * Water Margin Heroes · Xiao Huan Xiong trading cards — index.js
- * Module boundaries are preserved as section comments so the file can be split back up later.
+ *
+ * Single-file contract — deliberate, not a stopgap: the app ships as one readable
+ * module with no build step. Three rules keep it that way:
+ *   1. No top-level DOM access. Browser-only calls are lazy or runtime-only, so
+ *      Node can import this file for build scripts and tests; the import itself
+ *      is a CI guard against someone reintroducing a top-level DOM side effect.
+ *   2. The entry point is guarded by `typeof document !== 'undefined'` so the
+ *      browser self-starts exactly as before while Node imports stay inert.
+ *   3. Pure data and classes are exported for scripts/tests; exporting has no
+ *      side effect under <script type="module">, so browser behavior is unchanged.
  *
  * Dependencies: three only (importmap points at a CDN, see index.html); images load from ./imgs/ or ./thumbs/ when present.
  */
@@ -47,7 +56,7 @@ const CARD = {
 }
 
 /** Shared geometry for the normalized scans: canvas size and front/back face rects */
-const CARD_LAYOUT = {
+export const CARD_LAYOUT = {
   canvas: [950, 705],
   front: { x: 23, y: 19, w: 441, h: 667 },
   back: { x: 487, y: 19, w: 441, h: 667 },
@@ -88,14 +97,13 @@ const POSE = { rotateY: -0.42, rotateX: 0.06 }
 /** Pointer parallax: amplitude (radians) and spring time constant (ms) */
 const PARALLAX = { rotateX: 0.05, rotateY: 0.1, smoothMs: 90 }
 
-const TEXTURE = { width: 900, cacheLimit: 8, maxAnisotropy: 16 }
+export const TEXTURE = { width: 900, cacheLimit: 8, maxAnisotropy: 16 }
 
 /** Full-turn duration of the flip animation (ms); half turns scale proportionally */
 const TRANSITION = { duration: 620 }
 
 const SCREENSHOT = { namePrefix: '水浒英雄传' }
 
-const CARD_COUNT = 108
 const TAU = Math.PI * 2
 
 /* ==========================================================================
@@ -215,6 +223,9 @@ const HEROES = [
   { star: '地狗星', nickname: '金毛犬', name: '段景住' },
 ]
 
+/** Derived from the hero list — no independent magic number to keep in sync. */
+export const CARD_COUNT = HEROES.length
+
 /* ==========================================================================
    utils
    ========================================================================== */
@@ -222,8 +233,11 @@ const HEROES = [
 const $ = (selector) => document.querySelector(selector)
 const clamp = (v, min, max) => Math.min(max, Math.max(min, v))
 
-const motionQuery = matchMedia('(prefers-reduced-motion: reduce)')
-const reducedMotion = () => motionQuery.matches
+// Lazy: matchMedia is browser-only. Keeping the call at runtime (all six callers
+// are inside event handlers/animations) makes this module importable by Node.
+let motionQuery = null
+const reducedMotion = () =>
+  (motionQuery ??= matchMedia('(prefers-reduced-motion: reduce)')).matches
 
 function loadImage(url, priority = 'auto') {
   return new Promise((resolve, reject) => {
@@ -257,7 +271,7 @@ function roundedRectPath(ctx, x, y, w, h, r) {
    core/assets — card asset URLs and shared geometry constants
    ========================================================================== */
 
-class CardAssets {
+export class CardAssets {
   constructor() {
     // decided by detect() before the gallery renders
     this.thumbsAvailable = false
@@ -529,7 +543,7 @@ function createRoundedRectShape(width, height, radius) {
 /**
  * @returns {BufferGeometry} non-indexed geometry with three groups: 0=front 1=back 2=edges+bevel
  */
-function createCardGeometry({ width, height, thickness, bevel = 0, cornerRadius }) {
+export function createCardGeometry({ width, height, thickness, bevel = 0, cornerRadius }) {
   const b = Math.max(0, Math.min(bevel, thickness / 2))
   // ExtrudeGeometry expands outward by bevelSize; inset the outline first so the final size is exact
   const shape = createRoundedRectShape(
@@ -653,7 +667,7 @@ function configureTexture(texture, maxAnisotropy) {
   return texture
 }
 
-class TextureStore {
+export class TextureStore {
   constructor(assets, maxAnisotropy = 1) {
     this.assets = assets
     this.maxAnisotropy = maxAnisotropy
@@ -917,7 +931,7 @@ class Card {
    flip: half turn. stop() ends immediately and resolves; interrupted promises never hang.
    ========================================================================== */
 
-function ease(t) {
+export function ease(t) {
   return t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
 }
 
@@ -932,7 +946,7 @@ function ease(t) {
  * @param {number} [options.duration]
  * @returns {{promise: Promise<void>, stop: () => void}}
  */
-function spinCard({ mesh, loop, from, to, swapAt = null, onSwap = null, duration }) {
+export function spinCard({ mesh, loop, from, to, swapAt = null, onSwap = null, duration }) {
   const dur = duration ?? TRANSITION.duration * ((to - from) / TAU)
   let start = null
   let swapped = swapAt === null
@@ -1346,9 +1360,17 @@ async function main() {
   const toast = new Toast($('#toast'))
   const plate = new HeroPlate($('#hero-plate'))
 
-  // 1. Assets
+  // 1. Assets + Stage: the HEAD probe and renderer init are independent, so start
+  //    both now. The gallery renders as soon as detect() resolves (before the
+  //    renderer is ready), preserving the "list stays usable on 3D failure" behavior.
   const assets = new CardAssets()
-  await assets.detect()
+  const detectPromise = assets.detect()
+  let loopRef = null
+  const stage = new Stage(container, () => loopRef?.invalidate())
+  let stageInitError = null
+  const stagePromise = stage.init().catch((err) => {
+    stageInitError = err
+  })
 
   // 2. Render the gallery first: the list stays usable even if 3D init fails.
   //    Clicks before ready only record pendingId and highlight; on failure, degrade to
@@ -1376,15 +1398,15 @@ async function main() {
       if (stageReady) store.prefetch([id])
     },
   })
+  await detectPromise
   gallery.render()
 
-  // 3. Stage (the loop is created after init; the resize callback may arrive first, so placeholder it)
-  let loopRef = null
-  const stage = new Stage(container, () => loopRef?.invalidate())
-  try {
-    await stage.init()
-  } catch (err) {
-    console.error(err)
+  // 3. Stage result (init may have failed while the gallery was rendering).
+  //    The loop is created after init; the resize callback may arrive first, so
+  //    loopRef is just a placeholder until then.
+  await stagePromise
+  if (stageInitError) {
+    console.error(stageInitError)
     stageFailed = true
     app.dataset.state = 'error'
     container.classList.add('is-hidden') // CSS :has already lets the list fill the space
@@ -1599,10 +1621,14 @@ async function main() {
     if (event.metaKey || event.ctrlKey || event.altKey) return
     if (event.target instanceof HTMLElement && event.target.closest('#gallery')) return
     if (selectedId === null) return
+    let handled = true
     if (event.key === 'ArrowRight') select(Math.min(CARD_COUNT, selectedId + 1))
     else if (event.key === 'ArrowLeft') select(Math.max(1, selectedId - 1))
     else if (event.key === 'f' || event.key === 'F') flipFace()
     else if (event.key === 'r' || event.key === 'R') randomCard()
+    else handled = false
+    // Arrow keys would otherwise scroll the page; only swallow keys this handler used.
+    if (handled) event.preventDefault()
   })
 
   stageReady = true
@@ -1614,8 +1640,12 @@ async function main() {
   }
 }
 
-main().catch((err) => {
-  console.error(err)
-  const app = document.querySelector('#app')
-  if (app) app.dataset.state = 'error'
-})
+// Browser self-start only. Node imports (scripts/tests) stop here so importing
+// the module has zero DOM side effects — see the single-file contract at the top.
+if (typeof document !== 'undefined') {
+  main().catch((err) => {
+    console.error(err)
+    const app = document.querySelector('#app')
+    if (app) app.dataset.state = 'error'
+  })
+}

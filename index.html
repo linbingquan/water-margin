@@ -11,6 +11,8 @@
     <meta property="og:description" content="108 位梁山好汉，3D 鉴赏，翻面看卡背，一键导出高清 PNG。">
     <meta property="og:type" content="website">
     <meta property="og:locale" content="zh_CN">
+    <meta property="og:image" content="./screenshot.webp">
+    <meta property="og:image:alt" content="水浒英雄传 · 小浣熊水浒卡 3D 预览">
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23b3261e'/%3E%3Ctext x='16' y='23' font-size='18' text-anchor='middle' fill='%23fff' font-family='serif'%3E水%3C/text%3E%3C/svg%3E">
     <link rel="preload" href="./fonts/LXGWWenKaiTC-Regular.subset.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="preload" href="./fonts/LXGWWenKaiTC-Bold.subset.woff2" as="font" type="font/woff2" crossorigin>
@@ -20,7 +22,6 @@
         {
             "imports": {
                 "three": "https://unpkg.com/three@0.188.0/build/three.webgpu.js",
-                "three/tsl": "https://unpkg.com/three@0.188.0/build/three.tsl.js",
                 "three/webgpu": "https://unpkg.com/three@0.188.0/build/three.webgpu.js",
                 "three/addons/": "https://unpkg.com/three@0.188.0/examples/jsm/"
             }
@@ -111,6 +112,12 @@
         toast.dataset.tone = 'error'
         toast.hidden = false
         requestAnimationFrame(function () { toast.classList.add('is-visible') })
+        // A slow-but-successful module load may set state=ready afterwards. Never
+        // leave the watchdog's toast on screen forever in that case.
+        setTimeout(function () {
+          toast.classList.remove('is-visible')
+          setTimeout(function () { toast.hidden = true }, 300)
+        }, 4000)
       }, 8000)
     </script>
 </body>

@@ -24,8 +24,14 @@ jobs:
         with:
           node-version: 26
 
-      - name: Install dependencies (sharp pinned by package-lock.json)
+      - name: Install dependencies (sharp + three pinned by package-lock.json)
         run: npm ci
+
+      - name: Test (Node import contract + T1–T4 invariants)
+        run: npm test
+
+      - name: Verify importmap pin matches devDependency
+        run: node scripts/check-importmap.mjs
 
       - name: Build dist (generate + gate + assemble)
         run: npm run build:dist

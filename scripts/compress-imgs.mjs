@@ -8,14 +8,16 @@
  *   node scripts/compress-imgs.mjs --emit    # write {id}.webp next to the {id}.jpg sources (kept)
  *   node scripts/compress-imgs.mjs --check   # CI guard: dimensions / count / size budget
  *
- * Invariants — keep in sync with CARD_LAYOUT in index.js and make-thumbs.mjs:
- *   950×705 canvas; front {23,19,441,667}, back {487,19,441,667}. No resize/crop/rotate.
- * Gate per face vs the committed JPEG: SSIM >= 0.98 and |Δ channel mean| <= 2/255.
- * Nothing is written unless EVERY file passes — no half-emitted states. Requires Node >= 18.17.
+ * Invariants — CARD_LAYOUT / CARD_COUNT are imported from index.js, so there is a
+ *   single source of truth; no duplicated crop/count constants to keep in sync.
+ *   No resize/crop/rotate. Gate per face vs the committed JPEG: SSIM >= 0.98 and
+ *   |Δ channel mean| <= 2/255. Nothing is written unless EVERY file passes — no
+ *   half-emitted states. Requires Node >= 18.17.
  */
 import { readdir, readFile, writeFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { CARD_LAYOUT, CARD_COUNT } from '../index.js'
 
 let sharp
 try {
@@ -25,13 +27,13 @@ try {
   process.exit(1)
 }
 
-const CANVAS = [950, 705]
-const FACES = { front: { x: 23, y: 19, w: 441, h: 667 }, back: { x: 487, y: 19, w: 441, h: 667 } }
+const CANVAS = CARD_LAYOUT.canvas
+const FACES = { front: CARD_LAYOUT.front, back: CARD_LAYOUT.back }
 const QUALITIES = [85, 90, 95]
 const SSIM_MIN = 0.98, DRIFT_MAX = 2
-// 108 in use (CARD_COUNT). imgs/109–114.jpg are legacy 573×420 scans, unused at runtime
-// and outside the CARD_LAYOUT invariant — deliberately left as JPEG, not migrated.
-const EXPECTED_COUNT = 108
+// imgs/109–114.jpg are legacy 573×420 scans, unused at runtime and outside the
+// CARD_LAYOUT invariant — deliberately left as JPEG, not migrated.
+const EXPECTED_COUNT = CARD_COUNT
 const BUDGET_TOTAL = 15 * 1048576, BUDGET_FILE = 300 * 1024
 const CONCURRENCY = 4
 

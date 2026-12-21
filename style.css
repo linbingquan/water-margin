@@ -330,15 +330,6 @@ body {
     text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
-/* Nameplate companion: plate hidden -> shown restarts the stamp per select */
-.hero-mascot {
-    width: 34px;
-    height: 34px;
-    align-self: center;
-    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.6));
-    animation: stamp-in 0.34s cubic-bezier(0.22, 1, 0.36, 1) backwards;
-}
-
 /* Vermilion seal */
 .seal {
     position: absolute;
@@ -604,8 +595,7 @@ body {
     }
 
     .card-item.is-active::after,
-    .card-item.is-fetching::after,
-    .hero-mascot {
+    .card-item.is-fetching::after {
         width: 28px;
         height: 28px;
     }

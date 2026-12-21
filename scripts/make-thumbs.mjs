@@ -17,6 +17,7 @@
 import { mkdir, stat } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import path from 'node:path'
+import { CARD_LAYOUT, CARD_COUNT } from '../index.js'
 
 let sharp
 try {
@@ -26,11 +27,9 @@ try {
   process.exit(1)
 }
 
-// —— Crop constants: keep in sync with CARD_LAYOUT / CARD_COUNT in index.js ——
-// (index.js imports three at the top; a Node script can't import it directly, so this is duplicated)
-const CARD_COUNT = 108
-const CANVAS = [950, 705]
-const FRONT = { x: 23, y: 19, w: 441, h: 667 }
+// —— Crop constants shared with the app: index.js is Node-importable now ——
+const CANVAS = CARD_LAYOUT.canvas
+const FRONT = CARD_LAYOUT.front
 
 const THUMB_WIDTH = 360 // plenty for ~180px columns on retina; drop to 300 to save more
 const QUALITY = 75
