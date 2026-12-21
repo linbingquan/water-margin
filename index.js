@@ -407,9 +407,10 @@ class Stage {
 
   /**
    * Temporarily switch to the given size, run one operation, then restore. Used for screenshots.
-   * The WebGPU backend must await renderAsync() to guarantee the frame is committed;
-   * fn(canvas) runs synchronously right after rendering (toBlob reads pixels at call time),
-   * and the encoding promise resolves after the size is restored, so it never blocks the restore.
+   * The renderer is init'ed at creation (Stage.init awaits renderer.init()), so render()
+   * submits the frame immediately; fn(canvas) runs synchronously right after rendering
+   * (toBlob reads pixels at call time), and the encoding promise resolves after the size is
+   * restored, so it never blocks the restore.
    */
   async withSize(width, height, fn) {
     const prev = this.renderer.getSize(new Vector2())
@@ -421,7 +422,7 @@ class Stage {
     this.camera.aspect = width / height
     this.camera.updateProjectionMatrix()
     try {
-      await this.renderer.renderAsync(this.scene, this.camera)
+      this.renderer.render(this.scene, this.camera)
       return await fn(this.renderer.domElement)
     } finally {
       // Restore size first, then pixelRatio: the reverse order allocates a double-size intermediate buffer (export size × original DPR)
