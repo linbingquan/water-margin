@@ -6,6 +6,7 @@
   "private": true,
   "license": "MIT",
   "scripts": {
+    "serve": "node scripts/serve.mjs",
     "thumbs": "node scripts/make-thumbs.mjs",
     "test": "node --test",
     "check:pins": "node scripts/check-importmap.mjs",

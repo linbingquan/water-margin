@@ -9,14 +9,31 @@ cards with three.js — flip them to inspect the backs and take WYSIWYG screensh
 
 ## Quick start
 
-No build step and no npm dependencies. ES modules can't be loaded over
-`file://`, so serve the folder with any static server, e.g.:
+No build step and no runtime dependencies — the app is plain ES modules and
+loads three.js from a CDN via an import map. Because ES modules can't be loaded
+over `file://`, serve the folder over HTTP. The repo includes a zero-dependency
+dev server, so no `npm install` is needed:
 
 ```bash
-python3 -m http.server 5173
+npm run serve              # → http://localhost:8080   (npm run serve -- 3000 for another port)
 ```
 
-Then open <http://localhost:5173>.
+Any static server works too, but prefer this one: it sends `charset=utf-8`, so
+opening a source file like `/index.js` directly in a browser won't garble the
+Chinese comments.
+
+## Development
+
+Optional — the app runs without any of this. These scripts need dev-only
+dependencies (`sharp`, `three`) and are for maintaining/building the project:
+
+```bash
+npm install                # once
+npm test                   # Node contract tests (node --test)
+npm run thumbs             # regenerate list thumbnails from imgs/
+npm run check:pins         # import-map three pin == devDependency
+npm run build:dist         # assemble the deployable dist/
+```
 
 ## Documentation
 
